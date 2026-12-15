@@ -1,5 +1,7 @@
 # Validation Archive
 
+> **Not part of the registered review.** This directory archives pipeline-development benchmarks (LLM screening validation against published gold standards), frozen at the time of the protocol. The registered review (protocol v1.0, Zenodo, DOI 10.5281/zenodo.25063171) reports them only as supplementary work, if at all.
+
 Self-contained archive of the LLM screening pipeline validation.
 Everything needed to reproduce or verify the validation results is in this
 directory.

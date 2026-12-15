@@ -1,5 +1,7 @@
 # PROSPERO Registration Protocol
 
+> **Superseded by protocol v1.0 (Zenodo, DOI 10.5281/zenodo.25063171); kept for history.** This June 2026 draft describes a plan the registered protocol does not use (an LLM pre-filter in Stage 1 screening, different methods sections). The protocol of record is the Zenodo deposit.
+
 **Updated and extended coordinate-based (ALE) meta-analysis of neuroimaging findings in Functional Neurological Disorder (FND), building on Boeckle et al. (2016)**
 
 *Document version 1.0 (draft) — protocol for PROSPERO registration and PRISMA-P–compliant full protocol*

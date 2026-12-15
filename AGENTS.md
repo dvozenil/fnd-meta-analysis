@@ -9,6 +9,12 @@ validation infrastructure.
 
 PI: Petr Sojka. Student lead: David Voženílek.
 
+**Protocol of record:** v1.0 on Zenodo (DOI 10.5281/zenodo.25063171). The
+registered review used no LLM screening — two human reviewers with
+third-reviewer adjudication — so `scripts/llm_screen_abstracts.py`, `prompts/`
+and `validation/` are supplementary pipeline-development material and must not
+be described as part of the registered workflow.
+
 ## Key files
 
 | Path | Purpose |
@@ -17,8 +23,8 @@ PI: Petr Sojka. Student lead: David Voženílek.
 | `dedup_asysd.py` | ASySD-class deduplication algorithm (Python port of R ASySD). |
 | `scripts/llm_screen_abstracts.py` | LLM screening pipeline (OpenAI-compatible). Supports `--prompt`, `--thinking`, `--no-thinking`. |
 | `prompts/neuroimaging_v1.txt` | Production screening prompt. |
-| `docs/repo_cleanup_and_next_steps.md` | Authoritative project status and roadmap. |
-| `docs/methods_paper_plan.md` | Design for the model-comparison methods paper. |
+| `docs/archive/repo_cleanup_and_next_steps.md` | Superseded (July 2026) status/roadmap; kept for history only. Current status is in `README.md`. |
+| `docs/methods_paper_plan.md` | Design for the model-comparison methods paper (separate paper, not part of the registered review). |
 | `validation/` | Self-contained validation archive (scripts, data, prompts, search runs, reports). |
 | `validation/README.md` | Full reproduction instructions for both benchmarks. |
 
@@ -188,6 +194,6 @@ No formal test suite beyond targeted scripts. Validation is done via:
 
 ## External links
 
-- GitHub: https://github.com/dvozenil/fmd-meta-analysis
+- GitHub: https://github.com/dvozenil/fnd-meta-analysis
 - Notion project hub: https://app.notion.com/p/352cf8786b8180c0b2d4ecb65b85c14d
 - Notion protocol: https://app.notion.com/p/352cf8786b81816fb261cff71e17249f

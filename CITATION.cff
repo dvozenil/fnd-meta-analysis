@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "Please cite the protocol of record (DOI 10.5281/zenodo.25063171); the review itself will be citable once published."
+title: "FND neuroimaging meta-analysis — search, screening and validation repository"
+type: software
+authors:
+  - family-names: Voženílek
+    given-names: David
+    orcid: "https://orcid.org/0009-0005-7729-1883"
+  - family-names: Máčel
+    given-names: Martin
+    orcid: "https://orcid.org/0000-0001-7208-4010"
+  - family-names: Sojka
+    given-names: Petr
+    orcid: "https://orcid.org/0000-0002-7594-7093"
+repository-code: "https://github.com/dvozenil/fnd-meta-analysis"
+# CFF 1.2.0 allows a single SPDX identifier. This field describes the citation
+# target (the protocol, CC BY 4.0); the Python code in this repository is MIT
+# licensed — see LICENSE and LICENSE-CC-BY-4.0.md.
+license: CC-BY-4.0
+keywords:
+  - functional neurological disorder
+  - neuroimaging
+  - activation likelihood estimation
+  - systematic review
+  - meta-analysis
+preferred-citation:
+  type: report
+  title: "Neuroimaging findings in adult functional neurological disorder: a systematic review and coordinate-based meta-analysis"
+  authors:
+    - family-names: Voženílek
+      given-names: David
+      orcid: "https://orcid.org/0009-0005-7729-1883"
+    - family-names: Máčel
+      given-names: Martin
+      orcid: "https://orcid.org/0000-0001-7208-4010"
+    - family-names: Sojka
+      given-names: Petr
+      orcid: "https://orcid.org/0000-0002-7594-7093"
+  version: "1.0"
+  date-released: "2026-12-14"
+  doi: "10.5281/zenodo.25063171"
+  publisher:
+    name: Zenodo
