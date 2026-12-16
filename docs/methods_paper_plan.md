@@ -1,5 +1,7 @@
 # Methods Paper Plan: LLM Screening Validation for Neuroimaging Meta-Analyses
 
+> **Not part of the registered review.** This is a plan for a separate methods paper about the pipeline-development benchmarks; no LLM screening was used in the registered review (protocol v1.0, Zenodo, DOI 10.5281/zenodo.25063171).
+
 Last updated: 2026-05-21
 
 ## Working title

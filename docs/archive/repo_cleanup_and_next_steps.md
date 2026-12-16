@@ -1,5 +1,7 @@
 # Repo State and Next Steps
 
+> **Superseded; kept for history.** Written 2026-07-03 before the protocol was finalized; its main-workflow claims (LLM as a screening layer, pipeline benchmarks as headline results) do not describe the registered review. See the protocol v1.0 (Zenodo, DOI 10.5281/zenodo.25063171) and the root README.
+
 Last updated: 2026-07-03
 
 ## Current status: LLM screening validated (dual benchmark)

@@ -1,59 +1,45 @@
-# FND Neuroimaging Meta-Analysis
+# FND neuroimaging: systematic review and coordinate-based meta-analysis
 
-Updated and extended meta-analysis of neuroimaging findings in Functional Neurological Disorder (FND), building on [Boeckle et al. (2016)](https://doi.org/10.1186/s12888-016-0890-x).
+Project repository for *Neuroimaging findings in adult functional neurological disorder: a systematic review and coordinate-based meta-analysis*. The review synthesizes whole-brain peak coordinates with activation likelihood estimation (ALE) in NiMARE, with structured narrative synthesis where ALE cannot be run.
 
-## Project overview
+## Where things are
 
 | | |
 |---|---|
-| **PI** | Petr Sojka |
-| **Student lead** | David Voženílek |
-| **GitHub** | [dvozenil/fmd-meta-analysis](https://github.com/dvozenil/fmd-meta-analysis) |
-| **Notion** | [Project hub](https://app.notion.com/p/352cf8786b8180c0b2d4ecb65b85c14d) · [Protocol](https://app.notion.com/p/352cf8786b81816fb261cff71e17249f) |
-| **Status** | Pipeline v2 — DOI fix + abstract recovery integrated |
+| **Protocol (v1.0)** | [Zenodo, DOI 10.5281/zenodo.25063171](https://doi.org/10.5281/zenodo.25063171) — published 14 December 2026, CC BY 4.0 |
+| **Registration** | PROSPERO, under the review title — submitted 15 December 2026 (awaiting approval); CRD number to be added once issued |
+| **Search strings and screening corpus (31 July 2026 search)** | [`data/screening_corpus_2026-07-31/`](data/screening_corpus_2026-07-31/README.md); the protocol links the pinned commit `e7a355d` |
+| **Search and deduplication code** | `fnd_meta_search.py`, `dedup_asysd.py` (documented below) |
+| **Team and collaborators** | Listed in the protocol |
 
-## What this extends
+The protocol on Zenodo is the protocol of record. Where anything in this repository differs from it, the protocol applies.
 
-Boeckle et al. (2016) conducted an ALE meta-analysis of **functional** neuroimaging in **motor** conversion disorder, including 12 studies (187 subjects). This update:
+## Status
 
-- Extends the search window from August 2015 to present
-- Broadens scope to **all FND subtypes** (motor, sensory, PNES, mixed)
-- Adds a **structural neuroimaging** ALE track (VBM, cortical thickness, DTI) — searched from inception
-- Uses updated FND/DSM-5/ICD-11 terminology
-- Follows **PRISMA 2020** guidelines with pre-registration on PROSPERO
-- Uses **NiMARE** (Python) for ALE analysis
+Database searches (inception to 31 July 2026), deduplication and title/abstract screening are complete: 7,088 raw records, 3,472 after deduplication, 319 advanced to full-text assessment. Full-text assessment, citation checking, extraction, appraisal and synthesis have not started. *(Update this section as stages complete.)*
+
+## Screening in the registered review
+
+Title/abstract screening followed the protocol: two reviewers screened all 3,472 records independently in separate ASReview projects without early stopping, and a third reviewer resolved disagreements. Counts, agreement statistics and the handling of edge cases are in the protocol and in the corpus README.
+
+No LLM was used to make any screening decision in the registered review. An LLM-assisted screening tool (`prompts/`, `scripts/llm_screen_abstracts.py`) was developed and tested against two published gold standards while the pipeline was being built; the tests are documented in `validation/`. It may be run later as a separate supplementary investigation if time permits, and would then be reported separately from the registered workflow.
 
 ## Repository contents
 
 ```
-fnd_meta_search.py              # PRISMA-compliant API search script (PubMed, Europe PMC, WoS, Scopus)
-dedup_asysd.py                  # ASySD-class deduplication algorithm (author + abstract similarity)
-requirements.txt               # Python dependencies
-.env.example                    # Template for API keys and LLM config
-prompts/
-  neuroimaging_v1.txt           # Production neuroimaging screening prompt
-scripts/
-  llm_screen_abstracts.py      # LLM title/abstract screening (OpenAI-compatible)
+fnd_meta_search.py              # search script (PubMed, Europe PMC, Web of Science, Scopus; PsycINFO manual)
+dedup_asysd.py                  # ASySD-class deduplication (author + abstract similarity)
+search_configs/                 # YAML search configurations
+data/
+  screening_corpus_2026-07-31/  # raw exports, queries, PRISMA metadata, adjudicated corpus (3,472 records)
 docs/
-  prospero_protocol_neuroimaging.md   # Full PRISMA-P protocol (40 PROSPERO fields)
-  repo_cleanup_and_next_steps.md      # Current status and roadmap
-  methods_paper_plan.md               # Model-comparison methods paper design
-  llm_screening_protocol.md           # Screening execution protocol
-  reusing-the-pipeline.md             # Guide: configure/run searches via YAML + --db
-  references/                         # Literature reviews and source PDFs
-tests/
-  test_scopus_parse.py          # Scopus parser unit tests
-test_dedup_asysd.py             # ASySD deduplication unit tests
-validation/                     # Self-contained validation archive
-  README.md                      # Full reproduction instructions
-  scripts/                       # Frozen scripts (search, screener, validators)
-  data/                          # Gold standards, screening results, pilots
-  prompts/                       # Prompts used (neuroimaging + trauma)
-  search_runs/                   # Archived search outputs (Boeckle + Ludwig)
-  docs/                          # Validation reports
+  reusing-the-pipeline.md       # how to configure and run searches via YAML + --db
+  archive/                      # superseded planning documents (see note below)
+tests/, test_dedup_asysd.py     # parser and deduplication unit tests
+validation/                     # pipeline-development benchmarks (frozen; see validation/README.md)
+prompts/, scripts/              # screening-tool development material, not used in the registered review
+requirements.txt, .env.example
 ```
-
-Source PDFs are kept locally in [docs/references/](docs/references/README.md) and are not versioned.
 
 ## Search script
 
@@ -78,20 +64,11 @@ python fnd_meta_search.py --full
 ### Search modes
 
 ```bash
-# Functional track: 2015 onward (updating the original study)
-python fnd_meta_search.py --update
-
-# Structural track: inception to present (no prior comprehensive ALE)
+# Full track: inception to present (the mode used for the registered search)
 python fnd_meta_search.py --full
 
-# Validation: approximate Boeckle et al. (2016) terms to August 2015
-python fnd_meta_search.py --os_validation
-
-# Table recall: broadened terms for OS Table 1 recovery (reference only)
-python fnd_meta_search.py --os_table_recall
-
-# Ludwig et al. (2018) cross-validation: 3-block query to Nov 2016
-python fnd_meta_search.py --ludwig_validation
+# Functional track: 2015 onward
+python fnd_meta_search.py --update
 
 # Non-interactive mode (skip confirmation prompts)
 python fnd_meta_search.py --full --auto
@@ -102,19 +79,11 @@ python fnd_meta_search.py --full --dedup-algo asysd    # ASySD-class (default)
 
 # Use a custom YAML config instead of a mode flag
 python fnd_meta_search.py --terms my_project.yaml --auto
-
-# Restrict to specific databases (repeatable); default is all four
-python fnd_meta_search.py --terms my_project.yaml --db pubmed --db europepmc --no-dedup
 ```
 
-> **New: YAML search configs + `--db` selection (issue #8).** Since issue #8,
-> the fixed term lists that used to live in `fnd_meta_search.py` are
-> externalized into YAML files under `search_configs/`, and the mode flags are
-> thin wrappers that load them. You can supply your own config with
-> `--terms <path>` (takes precedence over the mode flags) and narrow which
-> databases execute with the repeatable `--db` flag. See
-> [docs/reusing-the-pipeline.md](docs/reusing-the-pipeline.md) for the full
-> config schema, per-database syntax overrides, and a worked example.
+The benchmark modes `--os_validation`, `--os_table_recall` and `--ludwig_validation` belong to the pipeline-development archive in `validation/` and are not part of the registered review.
+
+> **YAML search configs and `--db` selection.** The term lists are externalized into YAML files under `search_configs/`, and the mode flags are thin wrappers that load them. You can supply your own config with `--terms <path>` (takes precedence over the mode flags) and narrow which databases execute with the repeatable `--db` flag. See [docs/reusing-the-pipeline.md](docs/reusing-the-pipeline.md) for the config schema, per-database syntax overrides, and a worked example.
 
 ### Setup
 
@@ -133,7 +102,7 @@ The search script loads `.env` automatically. Required keys:
 |---|---|---|
 | `NCBI_EMAIL` | PubMed | NCBI requires a contact email; API key optional (10 req/s vs 3 req/s) |
 | `SCOPUS_API_KEY` | Scopus | Elsevier Developer Portal; also enables abstract + full author retrieval |
-| `WOS_API_KEY` | Web of Science | Requires institutional WoS license; rarely available — script generates manual query file instead |
+| `WOS_API_KEY` | Web of Science | Requires institutional WoS license; rarely available, so the script generates a manual query file instead |
 
 ### Scopus enrichment
 
@@ -143,9 +112,9 @@ The Scopus search API returns bibliographic metadata (title, DOI, year, journal)
 
 After all databases are fetched (and Scopus enrichment is done), the pipeline runs a cross-database abstract recovery pass for any records still missing abstracts:
 
-1. **PubMed efetch by PMID** — for PubMed records that came back without an abstract
-2. **PubMed title search → efetch** — for non-PubMed records (Scopus, WoS, PsycInfo, EuropePMC) whose title can be found in PubMed
-3. **EuropePMC title search** — broader coverage including conference papers
+1. **PubMed efetch by PMID**: for PubMed records that came back without an abstract
+2. **PubMed title search, then efetch**: for non-PubMed records (Scopus, WoS, PsycInfo, Europe PMC) whose title can be found in PubMed
+3. **Europe PMC title search**: broader coverage including conference papers
 
 This runs **before** deduplication so the similarity matcher has maximum text. Typical recovery rate: ~20% of empty abstracts recovered.
 
@@ -153,15 +122,15 @@ This runs **before** deduplication so the similarity matcher has maximum text. T
 
 Two algorithms are available via `--dedup-algo`:
 
-- **ASySD-class** (default): Uses `rapidfuzz` fuzzy string matching on author lists and abstracts to detect duplicates across databases, plus DOI matching. Handles cross-database duplicates (e.g., PubMed/Scopus overlap) that simple DOI matching misses when DOIs are absent.
+- **ASySD-class** (default): uses `rapidfuzz` fuzzy string matching on author lists and abstracts to detect duplicates across databases, plus DOI matching. Handles cross-database duplicates (e.g., PubMed/Scopus overlap) that simple DOI matching misses when DOIs are absent.
 - **Simple**: DOI-normalized match + title+year hash. Faster but misses records without DOIs or with variant titles.
 
 ### Two-phase workflow
 
-When manual database exports are involved (PsycINFO via EBSCOhost, or WoS when API is unavailable), use the split workflow:
+When manual database exports are involved (PsycINFO via EBSCOhost, or WoS when the API is unavailable), use the split workflow:
 
 ```bash
-# Phase 1: Search only — save raw CSVs and manual queries
+# Phase 1: Search only, save raw CSVs and manual queries
 python fnd_meta_search.py --full --no-dedup
 
 # (Add EBSCOhost CSV exports and/or WoS RIS exports to the output directory)
@@ -171,48 +140,40 @@ python fnd_meta_search.py --dedup fnd_search_YYYYMMDD_HHMMSS/
 ```
 
 The dedup phase auto-discovers all sources in the directory:
-- `raw_*.csv` — API exports (Record schema)
-- `EBSCO*.csv` — EBSCOhost exports (PsycINFO / PsycArticles format)
-- `*.ris` — RIS files (WoS or other manual exports)
 
-Multiple RIS files from the same database are automatically combined. The dedup can be re-run safely — it skips manual export files when their corresponding `raw_<db>.csv` already has data.
+- `raw_*.csv`: API exports (Record schema)
+- `EBSCO*.csv`: EBSCOhost exports (PsycINFO / PsycArticles format)
+- `*.ris`: RIS files (WoS or other manual exports)
+
+Multiple RIS files from the same database are automatically combined. The dedup can be re-run safely: it skips manual export files when their corresponding `raw_<db>.csv` already has data.
 
 ### Output
 
 Each run creates a timestamped folder (`fnd_search_YYYYMMDD_HHMMSS/`) containing:
 
-- `queries.json` — exact Boolean strings used (reproducibility anchor)
-- `queries.txt` — human-readable query file for copy-paste into manual databases
-- `raw_<database>.csv` — per-database results before dedup (includes manual imports after dedup phase)
-- `records_deduplicated.csv` — unified deduplicated records
-- `records_deduplicated.ris` — RIS export for Rayyan / ASReview / Covidence / EndNote
-- `maybe_pairs.csv` — uncertain duplicate pairs flagged for human review (ASySD only)
-- `prisma_search_metadata.json` — PRISMA flow diagram numbers
-- `search_log.txt` — full execution log
+- `queries.json`: exact Boolean strings used (reproducibility anchor)
+- `queries.txt`: human-readable query file for copy-paste into manual databases
+- `raw_<database>.csv`: per-database results before dedup (includes manual imports after dedup phase)
+- `records_deduplicated.csv`: unified deduplicated records
+- `records_deduplicated.ris`: RIS export for Rayyan / ASReview / Covidence / EndNote
+- `maybe_pairs.csv`: uncertain duplicate pairs flagged for human review (ASySD only)
+- `prisma_search_metadata.json`: PRISMA flow diagram numbers
+- `search_log.txt`: full execution log
 
-The generated raw screening outputs are not committed by default; the committed benchmark fixtures and summaries are documented in [data/README.md](data/README.md).
+The generated raw screening outputs are not committed by default; the committed corpus for the registered search is documented in [data/README.md](data/README.md).
 
-## Methodology decisions
+## Reproducing the registered search
 
-Documented in the [PROSPERO protocol](docs/prospero_protocol_neuroimaging.md). Key choices:
+The 31 July 2026 search is archived in [`data/screening_corpus_2026-07-31/`](data/screening_corpus_2026-07-31/README.md). Deduplication is exactly reproducible from the archived raw files; the search itself is method-reproducible but not byte-identical, because the database APIs change over time. See the corpus README for the run identity, regeneration notes and the adjudication log.
 
-- **PECO framework:** Population = adults with FND; Exposure = having FND; Comparator = healthy controls; Outcome = convergent brain abnormalities via ALE
-- **ALE inclusion:** studies must report MNI or Talairach coordinates; others enter narrative synthesis
-- **Risk of bias:** Newcastle-Ottawa Scale + neuroimaging-specific quality supplement
-- **Screening:** AI-assisted dual screening (LLM + human), validated against two independent gold standards
-- **Deduplication:** ASySD-class algorithm (author + abstract similarity) as default
-- **Citation chasing:** backward (reference lists) + forward (Google Scholar "Cited by")
+## Note on older documents
 
-## Validation
+Planning documents written before the protocol was finalized (for example `docs/archive/prospero_protocol_neuroimaging.md` and `docs/archive/repo_cleanup_and_next_steps.md`) describe earlier plans, including LLM-assisted screening as part of the main workflow, that the registered protocol does not use. They are kept in `docs/archive/` for history only.
 
-We validated both the search strategy and the LLM screening pipeline against two independent gold standards:
+## Prior work
 
-1. **Boeckle et al. (2016)** — 33/35 in-scope neuroimaging studies recovered by our search terms. The 16 unrecovered studies are out of scope (EEG/MEG/CT or non-FND diagnoses).
-2. **Ludwig et al. (2018)** — 15/15 findable trauma/stressor studies correctly included by the LLM screener (100% sensitivity).
+This review sits alongside Boeckle et al. (2016), McSweeney et al. (2017), Mavroudis et al. (2024), Homayoun et al. (2026) and Butler et al. (2026); the protocol describes how it differs from each.
 
-All validation materials (scripts, data, prompts, search runs, reports) are archived in [`validation/`](validation/README.md) with full reproduction instructions.
+## License and citation
 
-## References
-
-- Boeckle M, Liegl G, Jank R, Pieh C (2016). Neural correlates of conversion disorder: overview and meta-analysis of neuroimaging studies on motor conversion disorder. *BMC Psychiatry*, 16, 195.
-- Mavroudis I et al. (2024). A Voxel-Wise Meta-Analysis of the Volumetric Changes in Functional Neurological Disorders. *Iran J Psychiatry Behav Sci*, 18(4), e148266.
+Code (Python scripts, tests, YAML search configurations) is MIT licensed — see `LICENSE`. Documentation, the protocol text, archived documents and the screening corpus are CC BY 4.0 — see `LICENSE-CC-BY-4.0.md`. Citation metadata is in `CITATION.cff`; please cite the protocol (DOI 10.5281/zenodo.25063171) and, once published, the review itself.

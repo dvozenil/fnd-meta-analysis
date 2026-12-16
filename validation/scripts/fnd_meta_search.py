@@ -28,7 +28,7 @@ Databases covered:
 Dependencies:
     pip install biopython requests python-dotenv
 
-Repository: https://github.com/dvozenil/fmd-meta-analysis
+Repository: https://github.com/dvozenil/fnd-meta-analysis
 """
 
 from __future__ import annotations

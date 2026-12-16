@@ -3,7 +3,7 @@
 This guide explains how to configure and run the FND meta-analysis search
 pipeline for a new systematic review using YAML config files.
 
-Introduced by [issue #8](https://github.com/dvozenil/fmd-meta-analysis/issues/8):
+Introduced by [issue #8](https://github.com/dvozenil/fnd-meta-analysis/issues/8):
 the fixed term lists that used to live inside `fnd_meta_search.py` are now
 externalized into YAML config files under `search_configs/`, and a `--db` flag
 lets you select which databases to query. The existing mode flags still work

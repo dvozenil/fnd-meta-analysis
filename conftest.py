@@ -1,4 +1,4 @@
-"""Pytest configuration for the fmd-meta-analysis repo.
+"""Pytest configuration for the fnd-meta-analysis repo.
 
 ``fnd_meta_search.py`` calls ``_parse_args()`` at import time (line 120), so
 a bare ``pytest`` collects with pytest's own argv (no ``--mode`` / ``--no-dedup``

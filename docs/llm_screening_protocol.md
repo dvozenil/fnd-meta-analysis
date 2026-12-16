@@ -1,5 +1,7 @@
 # LLM Screening Test Protocol
 
+> **Not part of the registered review.** This protocol describes an optional supplementary LLM screening investigation. The registered review (protocol v1.0, Zenodo, DOI 10.5281/zenodo.25063171) uses two human reviewers and third-reviewer adjudication, with no LLM screening; anything here would be reported separately from the registered workflow.
+
 Last updated: 2026-05-06
 
 ## Purpose
